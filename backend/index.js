@@ -1,7 +1,5 @@
 import express from 'express'
 import dotenv from 'dotenv'
-import dns from 'dns'
-dns.setServers(['8.8.8.8', '8.8.4.4'])
 import connectDb from './config/db.js'
 import cookieParser from 'cookie-parser'
 import authRoutes from './routes/authRoutes.js'
@@ -18,8 +16,9 @@ let app = express()
 
 app.use(express.json())
 app.use(cookieParser())
+app.set("trust proxy", 1)
 app.use(cors({
- origin:["http://localhost:5173" , "http://localhost:5174" , "http://localhost:5175" , "http://localhost:5176" , "http://localhost:5177"],
+ origin:[process.env.FRONTEND_URL, process.env.ADMIN_URL, "http://localhost:5173", "http://localhost:5174", "http://localhost:5175", "http://localhost:5176", "http://localhost:5177"].filter(Boolean),
  credentials:true
 }))
 
