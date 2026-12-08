@@ -1,7 +1,10 @@
-import User from "../model/userModel.js";
+        
+ import User from "../model/userModel.js";
 import validator from "validator"
 import bcrypt from "bcryptjs"
 import { genToken, genToken1 } from "../config/token.js";
+
+const isProd = process.env.NODE_ENV === "production"
 
 
 export const registration = async (req,res) => {
@@ -23,8 +26,8 @@ export const registration = async (req,res) => {
     let token = await genToken(user._id)
     res.cookie("token",token,{
         httpOnly:true,
-        secure:false,
-        sameSite: "Strict",
+        secure: isProd,
+        sameSite: isProd ? "None" : "Lax",
         maxAge: 7 * 24 * 60 * 60 * 1000
     })
     return res.status(201).json(user)
@@ -50,8 +53,8 @@ export const login = async (req,res) => {
         let token = await genToken(user._id)
         res.cookie("token",token,{
         httpOnly:true,
-        secure:false,
-        sameSite: "Strict",
+        secure: isProd,
+        sameSite: isProd ? "None" : "Lax",
         maxAge: 7 * 24 * 60 * 60 * 1000
     })
     return res.status(201).json(user)
@@ -65,7 +68,7 @@ export const login = async (req,res) => {
 }
 export const logOut = async (req,res) => {
 try {
-    res.clearCookie("token")
+    res.clearCookie("token",{httpOnly:true,secure:isProd,sameSite:isProd ? "None" : "Lax"})
     return res.status(200).json({message:"logOut successful"})
 } catch (error) {
     console.log("logOut error")
@@ -88,8 +91,8 @@ export const googleLogin = async (req,res) => {
         let token = await genToken(user._id)
         res.cookie("token",token,{
         httpOnly:true,
-        secure:false,
-        sameSite: "Strict",
+        secure: isProd,
+        sameSite: isProd ? "None" : "Lax",
         maxAge: 7 * 24 * 60 * 60 * 1000
     })
     return res.status(200).json(user)
@@ -109,8 +112,8 @@ export const adminLogin = async (req,res) => {
         let token = await genToken1(email)
         res.cookie("token",token,{
         httpOnly:true,
-        secure:false,
-        sameSite: "Strict",
+        secure: isProd,
+        sameSite: isProd ? "None" : "Lax",
         maxAge: 1 * 24 * 60 * 60 * 1000
     })
     return res.status(200).json(token)
@@ -124,4 +127,3 @@ export const adminLogin = async (req,res) => {
     }
     
 }
-
