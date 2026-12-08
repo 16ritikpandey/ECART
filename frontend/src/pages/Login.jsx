@@ -12,6 +12,7 @@ import { signInWithPopup } from 'firebase/auth';
 import { auth, provider } from '../../utils/Firebase';
 import { userDataContext } from '../context/UserContext';
 import Loading from '../component/Loading';
+import { toast } from 'react-toastify';
 
 function Login() {
     let [show,setShow] = useState(false)
@@ -38,6 +39,7 @@ function Login() {
             
         } catch (error) {
             console.log(error)
+            setLoading(false)
             toast.error("User Login Failed")
         }
     }
@@ -51,10 +53,12 @@ function Login() {
                 const result = await axios.post(serverUrl + "/api/auth/googlelogin" ,{name , email} , {withCredentials:true})
                 console.log(result.data)
                 getCurrentUser()
-            navigate("/")
+                navigate("/")
+                toast.success("User Login Successful")
     
             } catch (error) {
                 console.log(error)
+                toast.error("Google Login Failed")
             }
             
         }
