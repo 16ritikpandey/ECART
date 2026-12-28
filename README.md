@@ -4,8 +4,6 @@ A full-stack e-commerce store with a customer storefront and a separate admin da
 
 **Live:** https://ecart-nu-indol.vercel.app
 
-<!-- Add 2-3 screenshots here: home page, cart or checkout, admin dashboard -->
-
 ## Features
 
 - Email and password login, plus Google sign-in with Firebase
@@ -14,6 +12,22 @@ A full-stack e-commerce store with a customer storefront and a separate admin da
 - Admin dashboard to add and list products and manage orders
 - Product images stored on Cloudinary
 - Voice-controlled navigation using the Web Speech API
+
+## Screenshots
+
+Taken from a local run with sample data.
+
+**Home page**
+
+![Home page](docs/screenshots/home.jpg)
+
+**Product collection with filters**
+
+![Product collection with filters](docs/screenshots/collection.png)
+
+**Admin orders**
+
+![Admin orders](docs/screenshots/admin-orders.png)
 
 ## Tech stack
 
