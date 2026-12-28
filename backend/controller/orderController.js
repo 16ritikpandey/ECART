@@ -1,5 +1,6 @@
 import Order from "../model/orderModel.js";
 import User from "../model/userModel.js";
+import { buildOrder, InvalidOrderError } from '../config/orderTotal.js'
 import razorpay from 'razorpay'
 import dotenv from 'dotenv'
 dotenv.config()
@@ -13,7 +14,8 @@ const razorpayInstance = new razorpay({
 export const placeOrder = async (req,res) => {
 
      try {
-         const {items , amount , address} = req.body;
+         const {address} = req.body;
+         const {items , amount} = await buildOrder(req.body.items);
          const userId = req.userId;
          const orderData = {
             items,
@@ -32,6 +34,9 @@ export const placeOrder = async (req,res) => {
 
          return res.status(201).json({message:'Order Place'})
     } catch (error) {
+        if(error instanceof InvalidOrderError){
+            return res.status(400).json({message:error.message})
+        }
         console.log(error)
         res.status(500).json({message:'Order Place error'})
     }
@@ -42,7 +47,8 @@ export const placeOrder = async (req,res) => {
 export const placeOrderRazorpay = async (req,res) => {
     try {
         
-         const {items , amount , address} = req.body;
+         const {address} = req.body;
+         const {items , amount} = await buildOrder(req.body.items);
          const userId = req.userId;
          const orderData = {
             items,
@@ -58,7 +64,7 @@ export const placeOrderRazorpay = async (req,res) => {
          await newOrder.save()
 
          const options = {
-            amount:amount * 100,
+            amount:Math.round(amount * 100),
             currency: currency.toUpperCase(),
             receipt : newOrder._id.toString()
          }
@@ -70,6 +76,9 @@ export const placeOrderRazorpay = async (req,res) => {
             res.status(200).json(order)
          })
     } catch (error) {
+        if(error instanceof InvalidOrderError){
+            return res.status(400).json({message:error.message})
+        }
         console.log(error)
         res.status(500).json({message:error.message
             })
