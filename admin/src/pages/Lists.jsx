@@ -13,9 +13,8 @@ function Lists() {
     try {
       let result = await axios.get(serverUrl + "/api/product/list" )
       setList(result.data)
-      console.log(result.data)
     } catch (error) {
-      console.log(error)
+      console.error(error)
     }
     
   }
@@ -29,10 +28,10 @@ function Lists() {
         fetchList()
       }
       else{
-        console.log("Failed to remove Product")
+        console.error("Failed to remove product")
       }
     } catch (error) {
-      console.log(error)
+      console.error(error)
     }
     
   }

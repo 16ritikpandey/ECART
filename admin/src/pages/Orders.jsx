@@ -19,7 +19,7 @@ function Orders() {
       setOrders(result.data.reverse())
       
     } catch (error) {
-      console.log(error)
+      console.error(error)
     }
     
   }
@@ -30,7 +30,7 @@ function Orders() {
             await fetchAllOrders()
           }
          } catch (error) {
-          console.log(error)
+          console.error(error)
           
          }
   }

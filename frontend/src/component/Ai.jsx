@@ -17,10 +17,10 @@ window.speechSynthesis.speak(utterence)
 
 
   const speechRecognition=window.SpeechRecognition || window.webkitSpeechRecognition
-  const recognition = new speechRecognition()
-   if(!recognition){
-    console.log("not supported")
+  if(!speechRecognition){
+    return null
   }
+  const recognition = new speechRecognition()
 
   recognition.onresult = (e)=>{
     const transcript = e.results[0][0].transcript.trim();

@@ -32,7 +32,7 @@ export const addProduct = async (req,res) => {
         return res.status(201).json(product)
 
     } catch (error) {
-          console.log("AddProduct error", error)
+          console.error("AddProduct error", error)
     return res.status(500).json({message:`AddProduct error ${error.message || JSON.stringify(error)}`})
     }
     
@@ -46,7 +46,7 @@ export const listProduct = async (req,res) => {
         return res.status(200).json(product)
 
     } catch (error) {
-        console.log("ListProduct error")
+        console.error("ListProduct error:", error)
     return res.status(500).json({message:`ListProduct error ${error}`})
     }
 }
@@ -57,7 +57,7 @@ export const removeProduct = async (req,res) => {
         const product = await Product.findByIdAndDelete(id)
          return res.status(200).json(product)
     } catch (error) {
-        console.log("RemoveProduct error")
+        console.error("RemoveProduct error:", error)
     return res.status(500).json({message:`RemoveProduct error ${error}`})
     }
     

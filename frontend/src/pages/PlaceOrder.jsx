@@ -44,7 +44,6 @@ function PlaceOrder() {
       order_id: order.id,
       receipt: order.receipt,
       handler: async (response) => {
-        console.log(response)
     const {data} = await axios.post(serverUrl + '/api/order/verifyrazorpay',response,{withCredentials:true})
     if(data){
         navigate("/order")
@@ -81,10 +80,9 @@ function PlaceOrder() {
         amount:getCartAmount() + delivery_fee
       }
       switch(method){
-        case 'cod': 
+        case 'cod': {
       
         const result = await axios.post(serverUrl + "/api/order/placeorder" , orderData , {withCredentials:true})
-        console.log(result.data)
         if(result.data){
             setCartItem({})
             toast.success("Order Placed")
@@ -92,14 +90,14 @@ function PlaceOrder() {
             setLoading(false)
 
         }else{
-            console.log(result.data.message)
             toast.error("Order Placed Error")
              setLoading(false)
         }
 
         break;
+        }
 
-        case 'razorpay':
+        case 'razorpay': {
         const resultRazorpay = await axios.post(serverUrl + "/api/order/razorpay" , orderData , {withCredentials:true})
         if(resultRazorpay.data){
           initPay(resultRazorpay.data)
@@ -108,6 +106,7 @@ function PlaceOrder() {
         }
 
         break;
+        }
 
 
 
@@ -119,7 +118,7 @@ function PlaceOrder() {
     
       
     } catch (error) {
-      console.log(error)
+      console.error(error)
       toast.error(error.response?.data?.message || "Order Placed Error")
       setLoading(false)
     }

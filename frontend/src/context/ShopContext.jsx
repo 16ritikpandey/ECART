@@ -20,10 +20,9 @@ function ShopContext({children}) {
     const getProducts = async () => {
         try {
             let result = await axios.get(serverUrl + "/api/product/list")
-            console.log(result.data)
             setProducts(result.data)
         } catch (error) {
-            console.log(error)
+            console.error(error)
         }
         
     }
@@ -31,7 +30,7 @@ function ShopContext({children}) {
 
     const addtoCart = async (itemId , size) => {
        if (!size) {
-      console.log("Select Product Size");
+      toast.error("Select Product Size");
       return;
     }
 
@@ -54,8 +53,7 @@ function ShopContext({children}) {
     if (userData) {
       setLoading(true)
       try {
-      let result = await axios.post(serverUrl + "/api/cart/add" , {itemId,size} , {withCredentials: true})
-      console.log(result.data)
+      await axios.post(serverUrl + "/api/cart/add" , {itemId,size} , {withCredentials: true})
       toast.success("Product Added")
       setLoading(false)
 
@@ -63,7 +61,7 @@ function ShopContext({children}) {
        
       }
       catch (error) {
-        console.log(error)
+        console.error(error)
         setLoading(false)
         toast.error("Add Cart Error")
        
@@ -79,7 +77,7 @@ function ShopContext({children}) {
 
       setCartItem(result.data)
     } catch (error) {
-      console.log(error)
+      console.error(error)
      
 
 
@@ -95,7 +93,7 @@ function ShopContext({children}) {
       try {
         await axios.post(serverUrl + "/api/cart/update", { itemId, size, quantity }, { withCredentials: true })
       } catch (error) {
-        console.log(error)
+        console.error(error)
         
       }
     }
@@ -105,12 +103,8 @@ function ShopContext({children}) {
     let totalCount = 0;
     for (const items in cartItem) {
       for (const item in cartItem[items]) {
-        try {
-          if (cartItem[items][item] > 0) {
-            totalCount += cartItem[items][item]
-          }
-        } catch (error) {
-
+        if (cartItem[items][item] > 0) {
+          totalCount += cartItem[items][item]
         }
       }
     }
@@ -122,12 +116,8 @@ function ShopContext({children}) {
     for (const items in cartItem) {
       let itemInfo = products.find((product) => product._id === items);
       for (const item in cartItem[items]) {
-        try {
-          if (cartItem[items][item] > 0) {
-            totalAmount += itemInfo.price * cartItem[items][item];
-          }
-        } catch (error) {
-
+        if (itemInfo && cartItem[items][item] > 0) {
+          totalAmount += itemInfo.price * cartItem[items][item];
         }
       }
     }

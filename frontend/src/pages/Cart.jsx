@@ -4,6 +4,7 @@ import { shopDataContext } from '../context/ShopContext'
 import { useNavigate } from 'react-router-dom'
 import { RiDeleteBin6Line } from "react-icons/ri";
 import CartTotal from '../component/CartTotal';
+import { toast } from 'react-toastify'
 
 function Cart() {
     const { products, currency, cartItem ,updateQuantity } = useContext(shopDataContext)
@@ -68,7 +69,7 @@ function Cart() {
                 if (cartData.length > 0) {
       navigate("/placeorder");
     } else {
-      console.log("Your cart is empty!");
+      toast.error("Your cart is empty");
     }
             }}>
                 PROCEED TO CHECKOUT

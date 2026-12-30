@@ -9,8 +9,6 @@ const uploadOnCloudinary = async (filePath) => {
         api_secret: process.env.CLOUDINARY_API_SECRET 
     });
 
-    console.log("Cloud config check:", process.env.CLOUDINARY_NAME, process.env.CLOUDINARY_API_KEY ? "KEY_OK" : "KEY_MISSING")
-
     try {
         if(!filePath){
         return null
@@ -25,7 +23,7 @@ const uploadOnCloudinary = async (filePath) => {
         if (fs.existsSync(filePath)) {
             fs.unlinkSync(filePath)
         }
-        console.log("Cloudinary upload error:", error)
+        console.error("Cloudinary upload error:", error)
         throw error
     }
     

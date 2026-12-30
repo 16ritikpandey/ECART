@@ -42,7 +42,6 @@ function Add() {
 
       let result = await axios.post(serverUrl + "/api/product/addproduct" , formData, {withCredentials:true} )
 
-      console.log(result.data)
       toast.success("ADD Product Successfully")
       setLoading(false)
 
@@ -61,7 +60,7 @@ function Add() {
 
       
     } catch (error) {
-       console.log(error)
+       console.error(error)
        setLoading(false)
        toast.error("Add Product Failed")
     }
