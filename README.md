@@ -69,7 +69,10 @@ CLOUDINARY_API_KEY=
 CLOUDINARY_API_SECRET=
 RAZORPAY_KEY_ID=
 RAZORPAY_KEY_SECRET=
+FIREBASE_PROJECT_ID=
 ```
+
+`FIREBASE_PROJECT_ID` is optional. Set it only if you use your own Firebase project in `frontend/utils/Firebase.js`.
 
 In `admin/.env`, set `VITE_SERVER_URL=http://localhost:8000`.
 
@@ -79,3 +82,22 @@ Create `frontend/.env`:
 VITE_SERVER_URL=http://localhost:8000
 VITE_RAZORPAY_KEY_ID=
 ```
+
+## Security
+
+- Admin and customer tokens carry different claims, and admin routes check the admin role
+- Google sign-in is verified on the server with the Firebase ID token
+- Order totals are calculated from database prices, never from the request
+- Passwords are hashed with bcrypt, and the hash is never returned by the API
+
+## Tests
+
+The backend tests use the Node.js test runner and need no database or API keys.
+
+```bash
+cd backend
+npm test
+npm run lint
+```
+
+GitHub Actions runs the tests, lint and builds on every push.
