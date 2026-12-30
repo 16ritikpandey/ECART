@@ -1,9 +1,16 @@
 import User from "../model/userModel.js";
 
+const isValidCartItem = (itemId,size) =>
+    typeof itemId === "string" && /^[a-f\d]{24}$/i.test(itemId) &&
+    typeof size === "string" && /^[A-Z\d]{1,5}$/i.test(size)
+
 
 export const addToCart = async (req,res) => {
     try {
     const {itemId, size } = req.body;
+    if (!isValidCartItem(itemId,size)) {
+      return res.status(400).json({ message: "Invalid cart item" });
+    }
 
     const userData = await User.findById(req.userId);
 
@@ -30,7 +37,7 @@ export const addToCart = async (req,res) => {
 
     return res.status(201).json({ message: "Added to cart" });
   } catch (error) {
-    console.log(error);
+    console.error(error);
     return res.status(500).json({ message: "addToCart error" });
   }
 
@@ -42,6 +49,9 @@ export const addToCart = async (req,res) => {
 export const UpdateCart = async (req,res) => {
      try {
          const {itemId , size , quantity } = req.body
+         if(!isValidCartItem(itemId,size) || !Number.isInteger(quantity) || quantity < 0){
+            return res.status(400).json({message:"Invalid cart item"})
+         }
          const userData = await User.findById(req.userId)
          let cartData = await userData.cartData;
 
@@ -55,7 +65,7 @@ export const UpdateCart = async (req,res) => {
 
 
     } catch (error) {
-         console.log(error)
+         console.error(error)
     return res.status(500).json({message:"updateCart error"})
     }
     
@@ -78,7 +88,7 @@ export const getUserCart = async (req,res) => {
 
 
     } catch (error) {
-         console.log(error)
+         console.error(error)
     return res.status(500).json({message:"getUserCart error"})
     }
     
