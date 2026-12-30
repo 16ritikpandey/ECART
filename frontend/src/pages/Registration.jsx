@@ -20,7 +20,7 @@ function Registration() {
     let [name,setName] = useState("")
     let [email,setEmail] = useState("")
     let [password,setPassword] = useState("")
-    let {userdata , getCurrentUser} = useContext(userDataContext)
+    let {getCurrentUser} = useContext(userDataContext)
     let [loading,setLoading] = useState(false)
 
     let navigate = useNavigate()
@@ -29,17 +29,17 @@ function Registration() {
         setLoading(true)
         e.preventDefault()
         try {
-         const result = await axios.post(serverUrl + '/api/auth/registration',{
+         await axios.post(serverUrl + '/api/auth/registration',{
             name,email,password
          },{withCredentials:true})
             getCurrentUser()
             navigate("/")
             toast.success("User Registration Successful")
-            console.log(result.data)
             setLoading(false)
 
         } catch (error) {
-            console.log(error)
+            console.error(error)
+            setLoading(false)
             toast.error("User Registration Failed")
         }
     }
@@ -47,18 +47,14 @@ function Registration() {
     const googleSignup = async () => {
         try {
             const response = await signInWithPopup(auth , provider)
-            let user = response.user
-            let name = user.displayName;
-            let email = user.email
-
-            const result = await axios.post(serverUrl + "/api/auth/googlelogin" ,{name , email} , {withCredentials:true})
-            console.log(result.data)
+            const idToken = await response.user.getIdToken()
+            await axios.post(serverUrl + "/api/auth/googlelogin" ,{idToken} , {withCredentials:true})
             getCurrentUser()
             navigate("/")
             toast.success("User Registration Successful")
 
         } catch (error) {
-            console.log(error)
+            console.error(error)
             toast.error("User Registration Failed")
         }
         

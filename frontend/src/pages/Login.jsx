@@ -28,17 +28,16 @@ function Login() {
         setLoading(true)
         e.preventDefault()
         try {
-            let result = await axios.post(serverUrl + '/api/auth/login',{
+            await axios.post(serverUrl + '/api/auth/login',{
                 email,password
             },{withCredentials:true})
-            console.log(result.data)
             setLoading(false)
             getCurrentUser()
             navigate("/")
             toast.success("User Login Successful")
             
         } catch (error) {
-            console.log(error)
+            console.error(error)
             setLoading(false)
             toast.error("User Login Failed")
         }
@@ -46,18 +45,14 @@ function Login() {
      const googlelogin = async () => {
             try {
                 const response = await signInWithPopup(auth , provider)
-                let user = response.user
-                let name = user.displayName;
-                let email = user.email
-    
-                const result = await axios.post(serverUrl + "/api/auth/googlelogin" ,{name , email} , {withCredentials:true})
-                console.log(result.data)
+                const idToken = await response.user.getIdToken()
+                await axios.post(serverUrl + "/api/auth/googlelogin" ,{idToken} , {withCredentials:true})
                 getCurrentUser()
                 navigate("/")
                 toast.success("User Login Successful")
     
             } catch (error) {
-                console.log(error)
+                console.error(error)
                 toast.error("Google Login Failed")
             }
             

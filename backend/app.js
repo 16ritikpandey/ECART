@@ -1,0 +1,26 @@
+import express from 'express'
+import cookieParser from 'cookie-parser'
+import authRoutes from './routes/authRoutes.js'
+import cors from "cors"
+import userRoutes from './routes/userRoutes.js'
+import productRoutes from './routes/productRoutes.js'
+import cartRoutes from './routes/cartRoutes.js'
+import orderRoutes from './routes/orderRoutes.js'
+
+let app = express()
+
+app.use(express.json())
+app.use(cookieParser())
+app.set("trust proxy", 1)
+app.use(cors({
+ origin:[process.env.FRONTEND_URL, process.env.ADMIN_URL, "http://localhost:5173", "http://localhost:5174", "http://localhost:5175", "http://localhost:5176", "http://localhost:5177"].filter(Boolean),
+ credentials:true
+}))
+
+app.use("/api/auth",authRoutes)
+app.use("/api/user",userRoutes)
+app.use("/api/product",productRoutes)
+app.use("/api/cart",cartRoutes)
+app.use("/api/order",orderRoutes)
+
+export default app
