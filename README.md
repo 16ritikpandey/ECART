@@ -6,6 +6,8 @@ A full-stack e-commerce store with a customer storefront and a separate admin da
 
 **Admin dashboard:** https://ecart-admin-ritik.vercel.app (login required)
 
+To look around without signing up, choose **Try demo account** on the login page. The demo is a shared customer account: online payment is off, orders use a sample address, and only its latest five orders are kept.
+
 ## Features
 
 - Email and password login, plus Google sign-in with Firebase

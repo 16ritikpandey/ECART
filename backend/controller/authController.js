@@ -1,8 +1,9 @@
 import User from "../model/userModel.js";
 import validator from "validator"
 import bcrypt from "bcryptjs"
-import { genToken, genAdminToken } from "../config/token.js";
+import { genToken, genAdminToken, genDemoToken } from "../config/token.js";
 import { verifyGoogleToken } from "../config/firebase.js"
+import { DEMO_EMAIL, resetDemoUser } from "../config/demo.js"
 
 const isProd = process.env.NODE_ENV === "production"
 
@@ -23,6 +24,9 @@ export const registration = async (req,res) => {
     const {name , email, password} = req.body;
     if(!isText(name,email,password)){
         return res.status(400).json({message:"Name, email and password are required"})
+    }
+    if(email.toLowerCase() === DEMO_EMAIL){
+        return res.status(400).json({message:"This email is reserved for the demo account"})
     }
     const existUser = await User.findOne({email})
     if(existUser){
@@ -114,6 +118,18 @@ export const googleLogin = async (req,res) => {
     return res.status(500).json({message:`googleLogin error ${error}`})
     }
     
+}
+
+
+export const demoLogin = async (req,res) => {
+    try {
+        const user = await resetDemoUser()
+        setTokenCookie(res,genDemoToken(user._id),1)
+        return res.status(200).json(publicUser(user))
+    } catch (error) {
+        console.error("demoLogin error:", error)
+        return res.status(500).json({message:"Demo login failed"})
+    }
 }
 
 

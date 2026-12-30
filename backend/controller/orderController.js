@@ -1,6 +1,7 @@
 import Order from "../model/orderModel.js";
 import User from "../model/userModel.js";
 import { buildOrder, InvalidOrderError } from '../config/orderTotal.js'
+import { demoAddress, removeOldDemoOrders } from '../config/demo.js'
 import razorpay from 'razorpay'
 import dotenv from 'dotenv'
 dotenv.config()
@@ -14,7 +15,7 @@ const razorpayInstance = new razorpay({
 export const placeOrder = async (req,res) => {
 
      try {
-         const {address} = req.body;
+         const address = req.isDemo ? demoAddress : req.body.address;
          const {items , amount} = await buildOrder(req.body.items);
          const userId = req.userId;
          const orderData = {
@@ -29,6 +30,9 @@ export const placeOrder = async (req,res) => {
 
          const newOrder = new Order(orderData)
          await newOrder.save()
+         if(req.isDemo){
+            await removeOldDemoOrders(userId)
+         }
 
          await User.findByIdAndUpdate(userId,{cartData:{}})
 
@@ -46,6 +50,9 @@ export const placeOrder = async (req,res) => {
 
 export const placeOrderRazorpay = async (req,res) => {
     try {
+        if(req.isDemo){
+            return res.status(403).json({message:'Online payment is off in the demo. Use Cash on Delivery.'})
+        }
         
          const {address} = req.body;
          const {items , amount} = await buildOrder(req.body.items);

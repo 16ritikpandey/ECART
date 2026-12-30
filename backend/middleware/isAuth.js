@@ -17,6 +17,7 @@ const isAuth = (req,res,next) => {
         return res.status(401).json({message:"user does not have a valid token"})
     }
     req.userId = payload.userId
+    req.isDemo = payload.demo === true
     next()
 }
 
