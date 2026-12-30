@@ -4,6 +4,8 @@ A full-stack e-commerce store with a customer storefront and a separate admin da
 
 **Live:** https://ecart-nu-indol.vercel.app
 
+**Admin dashboard:** https://ecart-admin-ritik.vercel.app (login required)
+
 ## Features
 
 - Email and password login, plus Google sign-in with Firebase
